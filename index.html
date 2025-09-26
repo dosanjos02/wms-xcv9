@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - WMS Insumos</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+            background: linear-gradient(135deg, #232526 0%, #0f2027 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-container {
+            background: rgba(30, 40, 60, 0.97);
+            border-radius: 18px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1.5px solid rgba(0,255,231,0.13);
+            padding: 48px 38px 38px 38px;
+            max-width: 370px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #00ffe7 0%, #007991 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            box-shadow: 0 0 18px #00ffe7aa;
+        }
+        .logo svg {
+            width: 38px;
+            height: 38px;
+            fill: #181f2b;
+        }
+        h1 {
+            color: #00ffe7;
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px #00ffe7;
+        }
+        .subtitle {
+            color: #b0bec5;
+            font-size: 1.05em;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+        form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        input[type="text"], input[type="password"] {
+            padding: 12px;
+            border: 1.5px solid #00ffe7;
+            border-radius: 6px;
+            font-size: 1em;
+            background: rgba(0,255,231,0.07);
+            color: #fff;
+            outline: none;
+            transition: border 0.2s;
+        }
+        input:focus {
+            border: 1.5px solid #fff;
+            background: rgba(0,255,231,0.13);
+        }
+        button {
+            background: linear-gradient(90deg, #00ffe7 0%, #007991 100%);
+            color: #181f2b;
+            border: none;
+            padding: 13px 0;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #00ffe733;
+            transition: background 0.2s, color 0.2s;
+            margin-top: 8px;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #007991 0%, #00ffe7 100%);
+            color: #fff;
+        }
+        .login-error {
+            color: #ff416c;
+            text-align: center;
+            font-size: 1em;
+            margin-top: -10px;
+            margin-bottom: 0;
+            display: none;
+        }
+        .footer {
+            margin-top: 30px;
+            color: #b0bec5;
+            font-size: 0.95em;
+            text-align: center;
+            opacity: 0.7;
+        }
+        @media (max-width: 500px) {
+            .login-container {
+                padding: 30px 10vw 30px 10vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <!-- Ícone SVG de caixa/estoque -->
+            <svg viewBox="0 0 24 24">
+                <path d="M3 7.5V17a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7.5l-9-4-9 4zm2 .96V17h14V8.46l-7-3.11-7 3.11z"/>
+            </svg>
+        </div>
+        <h1>WMS/INSUMOS XCV9</h1>
+        <div class="subtitle">Acesse o sistema de gestão de insumos<br>com segurança e praticidade.</div>
+        <form id="loginForm" autocomplete="off">
+            <input type="text" id="loginUser" placeholder="Usuário" required>
+            <input type="password" id="loginPass" placeholder="Senha" required>
+            <button type="submit">Entrar</button>
+            <div class="login-error" id="loginError">Usuário ou senha inválidos!</div>
+        </form>
+        <div class="footer">
+            &copy; 2025 WMS Insumos. Todos os direitos reservados.
+        </div>
+    </div>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = document.getElementById('loginUser').value.trim();
+            const pass = document.getElementById('loginPass').value;
+            if (user === 'admin' && pass === '1234') {
+                localStorage.setItem('logado', 'sim');
+                 window.location.href = "index2.html";
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

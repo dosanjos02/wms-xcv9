@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque - WMS Insumos</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 950px;
+            margin: 50px auto;
+            background: rgba(20, 30, 48, 0.95);
+            padding: 40px 50px 50px 50px;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1.5px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(6px);
+        }
+        h1 {
+            text-align: center;
+            color: #00ffe7;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 36px;
+            text-shadow: 0 0 12px #00ffe7, 0 0 2px #fff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px #00ffe733;
+        }
+        th, td {
+            border: 1px solid #00ffe733;
+            padding: 14px 10px;
+            text-align: center;
+            color: #e0e0e0;
+            font-size: 1.08em;
+        }
+        th {
+            background: linear-gradient(90deg, #00ffe7 0%, #007991 100%);
+            color: #181f2b;
+            font-size: 1.12em;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #00ffe7;
+        }
+        tr:nth-child(even) {
+            background: rgba(0,255,231,0.07);
+        }
+        tr:hover {
+            background: rgba(0,255,231,0.18);
+            transition: background 0.2s;
+        }
+        .add-form {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .add-form input[type="text"],
+        .add-form input[type="number"] {
+            padding: 10px;
+            border: 1.5px solid #00ffe7;
+            border-radius: 6px;
+            font-size: 1em;
+            width: 180px;
+            background: rgba(0,255,231,0.07);
+            color: #fff;
+            outline: none;
+            transition: border 0.2s;
+        }
+        .add-form input:focus {
+            border: 1.5px solid #fff;
+            background: rgba(0,255,231,0.13);
+        }
+        .add-form button {
+            background: linear-gradient(90deg, #00ffe7 0%, #007991 100%);
+            color: #181f2b;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #00ffe733;
+            transition: background 0.2s, color 0.2s;
+        }
+        .add-form button:hover {
+            background: linear-gradient(90deg, #007991 0%, #00ffe7 100%);
+            color: #fff;
+        }
+        .estoque-btn {
+            background: linear-gradient(90deg, #00ffe7 0%, #007991 100%);
+            color: #181f2b;
+            border: none;
+            border-radius: 5px;
+            padding: 7px 15px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0 2px;
+            box-shadow: 0 1px 6px #00ffe733;
+            transition: background 0.2s, color 0.2s;
+        }
+        .estoque-btn:hover {
+            background: linear-gradient(90deg, #007991 0%, #00ffe7 100%);
+            color: #fff;
+        }
+        .retirar-btn {
+            background: linear-gradient(90deg, #ff416c 0%, #ff4b2b 100%);
+            color: #fff;
+        }
+        .retirar-btn:hover {
+            background: linear-gradient(90deg, #ff4b2b 0%, #ff416c 100%);
+        }
+        .remover-btn {
+            background: linear-gradient(90deg, #757575 0%, #232526 100%);
+            color: #fff;
+        }
+        .remover-btn:hover {
+            background: linear-gradient(90deg, #232526 0%, #757575 100%);
+        }
+        .voltar-btn {
+            display: block;
+            margin: 0 auto 30px auto;
+            background: linear-gradient(90deg, #00ffe7 0%, #007991 100%);
+            color: #181f2b;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #00ffe733;
+            transition: background 0.2s, color 0.2s;
+            text-decoration: none;
+            text-align: center;
+        }
+        .voltar-btn:hover {
+            background: linear-gradient(90deg, #007991 0%, #00ffe7 100%);
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+<a href="index.html" class="voltar-btn">← Voltar para Login</a> 
+    <div class="container">
+        <h1>Controle de Estoque</h1>
+        <form class="add-form" id="addForm" autocomplete="off">
+            <input type="text" id="nome" placeholder="Nome do Produto" required>
+            <input type="text" id="categoria" placeholder="Categoria" required>
+            <input type="number" id="quantidade" placeholder="Quantidade" min="0" required>
+            <input type="text" id="unidade" placeholder="Unidade (ex: kg, L, un)" required>
+            <input type="text" id="localizacao" placeholder="Localização" required>
+            <button type="submit">Adicionar Produto</button>
+        </form>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Categoria</th>
+                    <th>Quantidade</th>
+                    <th>Unidade</th>
+                    <th>Localização</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="estoqueBody">
+                <!-- Produtos serão adicionados aqui -->
+            </tbody>
+        </table>
+    </div>
+    <script>
+        // Carregar produtos do localStorage ou usar os padrões
+        let produtos = [];
+        if (localStorage.getItem('produtosEstoque')) {
+            produtos = JSON.parse(localStorage.getItem('produtosEstoque'));
+        } else {
+            produtos = [
+                {nome: 'Álcool', categoria: 'Limpeza', quantidade: 20, unidade: 'L', localizacao: 'A1'},
+                {nome: 'Farinha', categoria: 'Alimento', quantidade: 50, unidade: 'kg', localizacao: 'B2'},
+                {nome: 'Parafuso', categoria: 'Ferramenta', quantidade: 200, unidade: 'un', localizacao: 'C3'}
+            ];
+        }
+
+        function salvarProdutos() {
+            localStorage.setItem('produtosEstoque', JSON.stringify(produtos));
+        }
+
+        function atualizarTabela() {
+            const tbody = document.getElementById('estoqueBody');
+            tbody.innerHTML = '';
+            produtos.forEach((prod, idx) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${prod.nome}</td>
+                    <td>${prod.categoria}</td>
+                    <td class="qtd">${prod.quantidade}</td>
+                    <td>${prod.unidade}</td>
+                    <td>${prod.localizacao}</td>
+                    <td>
+                        <button class="estoque-btn adicionar-btn">+</button>
+                        <button class="estoque-btn retirar-btn">-</button>
+                        <button class="estoque-btn remover-btn">Remover</button>
+                    </td>
+                `;
+                // Adicionar
+                row.querySelector('.adicionar-btn').onclick = function() {
+                    prod.quantidade++;
+                    salvarProdutos();
+                    atualizarTabela();
+                };
+                // Retirar
+                row.querySelector('.retirar-btn').onclick = function() {
+                    if (prod.quantidade > 0) {
+                        prod.quantidade--;
+                        salvarProdutos();
+                        atualizarTabela();
+                    }
+                };
+                // Remover
+                row.querySelector('.remover-btn').onclick = function() {
+                    if (confirm('Deseja remover este produto?')) {
+                        produtos.splice(idx, 1);
+                        salvarProdutos();
+                        atualizarTabela();
+                    }
+                };
+                tbody.appendChild(row);
+            });
+        }
+
+        document.getElementById('addForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nome = document.getElementById('nome').value.trim();
+            const categoria = document.getElementById('categoria').value.trim();
+            const quantidade = parseFloat(document.getElementById('quantidade').value);
+            const unidade = document.getElementById('unidade').value.trim();
+            const localizacao = document.getElementById('localizacao').value.trim();
+            if (nome && categoria && !isNaN(quantidade) && unidade && localizacao) {
+                produtos.push({nome, categoria, quantidade, unidade, localizacao});
+                salvarProdutos();
+                atualizarTabela();
+                this.reset();
+            }
+        });
+
+        atualizarTabela();
+    </script>
+</body>
+</html>
